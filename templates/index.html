@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">Mandi Price Forecast System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="gov-header">
+        <div class="header-content">
+            <div class="emblem-placeholder">
+                <div class="emblem-circle">🌾</div>
+            </div>
+            <div class="header-text">
+                <h1 data-i18n="main_title">Mandi Price Forecast System</h1>
+                <h2 data-i18n="sub_title">Agricultural Price Prediction and Decision Support</h2>
+            </div>
+            <div class="lang-selector">
+                <select id="lang-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="info-section">
+            <h3 data-i18n="about_sys_title">About the System</h3>
+            <p data-i18n="about_sys_desc">This system assists farmers in predicting localized mandi prices based on current arrival quantities. Use the forecast to make informed selling decisions and maximize your returns.</p>
+        </section>
+
+        <section class="form-container">
+            <div class="form-card">
+                <h3 data-i18n="form_title">Price Prediction Form</h3>
+                <form id="prediction-form">
+                    <div class="form-group">
+                        <label for="commodity" data-i18n="label_commodity">Commodity</label>
+                        <select id="commodity" name="commodity" required>
+                            <option value="tomato" data-i18n="opt_tomato" selected>Tomato</option>
+                            <option value="onion" data-i18n="opt_onion">Onion</option>
+                            <option value="potato" data-i18n="opt_potato">Potato</option>
+                            <option value="carrot" data-i18n="opt_carrot">Carrot</option>
+                            <option value="cabbage" data-i18n="opt_cabbage">Cabbage</option>
+                            <option value="cauliflower" data-i18n="opt_cauliflower">Cauliflower</option>
+                            <option value="brinjal" data-i18n="opt_brinjal">Brinjal</option>
+                            <option value="green_chilli" data-i18n="opt_green_chilli">Green Chilli</option>
+                            <option value="capsicum" data-i18n="opt_capsicum">Capsicum</option>
+                            <option value="lady_finger" data-i18n="opt_lady_finger">Lady Finger</option>
+                            <option value="bitter_gourd" data-i18n="opt_bitter_gourd">Bitter Gourd</option>
+                            <option value="bottle_gourd" data-i18n="opt_bottle_gourd">Bottle Gourd</option>
+                            <option value="ridge_gourd" data-i18n="opt_ridge_gourd">Ridge Gourd</option>
+                            <option value="pumpkin" data-i18n="opt_pumpkin">Pumpkin</option>
+                            <option value="spinach" data-i18n="opt_spinach">Spinach</option>
+                            <option value="coriander" data-i18n="opt_coriander">Coriander</option>
+                            <option value="beans" data-i18n="opt_beans">Beans</option>
+                            <option value="peas" data-i18n="opt_peas">Peas</option>
+                            <option value="radish" data-i18n="opt_radish">Radish</option>
+                            <option value="beetroot" data-i18n="opt_beetroot">Beetroot</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="arrival-quantity" data-i18n="label_arrival">Arrival Quantity (in Quintals)</label>
+                        <input type="number" id="arrival-quantity" name="arrival-quantity" min="1" data-i18n-placeholder="placeholder_arrival" placeholder="Enter quantity..." required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-predict" data-i18n="btn_predict">Predict Price</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="result-card">
+                <h3 data-i18n="res_title">Forecast Result</h3>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label" data-i18n="res_price_lbl">Predicted Price:</span>
+                        <span id="pred-price" class="result-value">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-i18n="res_trend_lbl">Trend:</span>
+                        <span id="pred-trend" class="result-value">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label" data-i18n="res_dec_lbl">Decision:</span>
+                        <span id="pred-decision" class="result-value">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gov-footer">
+        <p data-i18n="footer_txt">&copy; 2026 Agriculture Support System | Developed for Farmers' Welfare</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
